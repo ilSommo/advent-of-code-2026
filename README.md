@@ -26,8 +26,10 @@ main.py               runner
 
 ## Inputs
 
-Puzzle inputs are personal and are not included, as the [Advent of Code FAQ](https://adventofcode.com/2026/about) asks. To run a day, download your input from the puzzle page and save it as `inputs/day-N.txt`.
+Puzzle inputs are personal and are not included, as the [Advent of Code FAQ](https://adventofcode.com/2026/about) asks.
+To run a day, download your input from the puzzle page and save it as `inputs/day-N.txt`.
 
 ## License
 
-The code is released under the MIT License. Puzzles and inputs belong to Advent of Code, created by Eric Wastl.
+The code is released under the MIT License.
+Puzzles and inputs belong to Advent of Code, created by Eric Wastl.
