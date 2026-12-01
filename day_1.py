@@ -10,14 +10,16 @@ from math import prod
 
 def part_1(puzzle_input):
     """Solve first part."""
-    return prod(
-        int(element[0]) for element in Counter(puzzle_input.split("\n")).most_common(3)
-    )
+    return prod(rank_ids(puzzle_input)[:3])
 
 
 def part_2(puzzle_input):
     """Solve second part."""
-    return prod(
-        int(element[0])
-        for element in Counter(puzzle_input.split("\n")).most_common()[-3:]
-    )
+    return prod(rank_ids(puzzle_input)[-3:])
+
+
+def rank_ids(puzzle_input):
+    """Return IDs ordered from most to least common"""
+    counter = Counter(map(int, puzzle_input.splitlines()))
+
+    return tuple(id_ for id_, _ in counter.most_common())
