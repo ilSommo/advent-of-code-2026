@@ -49,7 +49,7 @@ def main():
 
     for label, day, path in runs:
         module = import_module(f"day_{day}")
-        puzzle_input = path.read_text(encoding="ascii")
+        puzzle_input = path.read_text(encoding="ascii").rstrip("\n")
         row = [label]
 
         for part in parts:
