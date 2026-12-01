@@ -25,26 +25,8 @@ def main():
     if args.day is None and args.examples:
         parser.error("--examples requires a day")
 
+    runs = find_runs(args.day, args.examples)
     parts = (args.part,) if args.part else (1, 2)
-    runs = []
-
-    if args.day is None:
-        days = sorted(
-            int(path.stem.removeprefix("day_")) for path in Path().glob("day_*.py")
-        )
-
-        for day in days:
-            path = Path(f"inputs/day-{day}.txt")
-
-            if path.exists():
-                runs.append((f"Day {day}", day, path))
-    else:
-        for path in sorted(Path(f"examples/day-{args.day}").glob("*.txt")):
-            runs.append((f"Example {path.stem}", args.day, path))
-
-        if not args.examples:
-            runs.append(("Input", args.day, Path(f"inputs/day-{args.day}.txt")))
-
     rows = [[""] + [f"Part {part}" for part in parts]]
 
     for label, day, path in runs:
@@ -55,9 +37,36 @@ def main():
         for part in parts:
             solve = getattr(module, f"part_{part}", None)
             row.append(str(solve(puzzle_input)) if solve else "-")
+
         rows.append(row)
 
     print_table(rows)
+
+
+def find_runs(day, examples_only):
+    """List the runs to solve."""
+    runs = []
+
+    if day is None:
+        days = sorted(
+            int(path.stem.removeprefix("day_")) for path in Path().glob("day_*.py")
+        )
+
+        for each_day in days:
+            path = Path(f"inputs/day-{each_day}.txt")
+
+            if path.exists():
+                runs.append((f"Day {each_day}", each_day, path))
+
+        return runs
+
+    for path in sorted(Path(f"examples/day-{day}").glob("*.txt")):
+        runs.append((f"Example {path.stem}", day, path))
+
+    if not examples_only:
+        runs.append(("Input", day, Path(f"inputs/day-{day}.txt")))
+
+    return runs
 
 
 def print_table(rows):
