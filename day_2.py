@@ -4,7 +4,7 @@ __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
 __license__ = "MIT"
 
-from itertools import pairwise
+import itertools
 
 PATTERN = "roygbv"
 START = "r"
@@ -31,4 +31,4 @@ def distance(old, new):
 
 def total_distance(program):
     """Compute total distance of a program."""
-    return sum(distance(old, new) for old, new in pairwise(START + program))
+    return sum(distance(old, new) for old, new in itertools.pairwise(START + program))

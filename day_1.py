@@ -4,18 +4,18 @@ __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
 __license__ = "MIT"
 
+import math
 from collections import Counter
-from math import prod
 
 
 def part_1(puzzle_input):
     """Solve first part."""
-    return prod(rank_ids(puzzle_input)[:3])
+    return math.prod(rank_ids(puzzle_input)[:3])
 
 
 def part_2(puzzle_input):
     """Solve second part."""
-    return prod(rank_ids(puzzle_input)[-3:])
+    return math.prod(rank_ids(puzzle_input)[-3:])
 
 
 def rank_ids(puzzle_input):

@@ -5,8 +5,8 @@ __date__ = "2026"
 __license__ = "MIT"
 
 
+import importlib
 from argparse import ArgumentParser
-from importlib import import_module
 from pathlib import Path
 
 
@@ -30,7 +30,7 @@ def main():
     rows = [[""] + [f"Part {part}" for part in parts]]
 
     for label, day, path in runs:
-        module = import_module(f"day_{day}")
+        module = importlib.import_module(f"day_{day}")
         puzzle_input = path.read_text(encoding="ascii").rstrip("\n")
         row = [label]
 
