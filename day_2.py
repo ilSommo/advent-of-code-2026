@@ -7,6 +7,7 @@ __license__ = "MIT"
 import itertools
 
 PATTERN = "roygbv"
+SORTING_PATTERN = "rvbgyo"  # Greedy order: backwards around the wheel from START
 START = "r"
 
 
@@ -17,11 +18,7 @@ def part_1(puzzle_input):
 
 def part_2(puzzle_input):
     """Solve second part."""
-    start_index = PATTERN.index(START)
-    rotated = PATTERN[start_index:] + PATTERN[:start_index]
-    sorting_pattern = START + rotated[:0:-1]
-
-    return total_distance("".join(sorted(puzzle_input, key=sorting_pattern.index)))
+    return total_distance("".join(sorted(puzzle_input, key=SORTING_PATTERN.index)))
 
 
 def distance(old, new):
