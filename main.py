@@ -60,7 +60,9 @@ def find_runs(day, examples_only):
 
         return runs
 
-    for path in sorted(Path(f"examples/day-{day}").glob("*.txt")):
+    for path in sorted(
+        Path(f"examples/day-{day}").glob("*.txt"), key=lambda path: int(path.stem)
+    ):
         runs.append((f"Example {path.stem}", day, path))
 
     if not examples_only:
