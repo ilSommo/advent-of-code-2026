@@ -6,6 +6,7 @@ __license__ = "MIT"
 
 
 import importlib
+import os
 import time
 from argparse import ArgumentParser
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 
 def main():
     """Parse arguments and print the answers."""
+    os.chdir(Path(__file__).resolve().parent)  # Data paths are relative to the repo
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
         "day", type=int, nargs="?", help="puzzle day; omit to run every day"
@@ -61,8 +63,15 @@ def solve_run(label, day, path, parts):
 
         if part not in parts_to_run or solve is None:
             row.append("-")
-        else:
-            row.append(mark(solve(puzzle_input), expected.get(part)))
+            continue
+
+        try:
+            answer = solve(puzzle_input)
+        except Exception as error:
+            error.add_note(f"While solving {path}, part {part}")
+            raise
+
+        row.append(mark(answer, expected.get(part)))
 
     row.append(f"{(time.perf_counter() - start) * 1000:.1f} ms")
 
@@ -91,8 +100,10 @@ def find_runs(day, examples_only):
     ):
         runs.append((f"Example {path.stem}", day, path))
 
-    if not examples_only:
-        runs.append(("Input", day, Path(f"inputs/day-{day}.in")))
+    path = Path(f"inputs/day-{day}.in")
+
+    if not examples_only and path.exists():
+        runs.append(("Input", day, path))
 
     return runs
 
