@@ -6,6 +6,7 @@ __license__ = "MIT"
 
 
 import importlib
+import time
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -25,22 +26,47 @@ def main():
     if args.day is None and args.examples:
         parser.error("--examples requires a day")
 
-    runs = find_runs(args.day, args.examples)
     parts = (args.part,) if args.part else (1, 2)
-    rows = [[""] + [f"Part {part}" for part in parts]]
+    rows = [[""] + [f"Part {part}" for part in parts] + ["Time"]]
 
-    for label, day, path in runs:
-        module = importlib.import_module(f"day_{day}")
-        puzzle_input = path.read_text(encoding="ascii").rstrip("\n")
-        row = [label]
+    for label, day, path in find_runs(args.day, args.examples):
+        row = solve_run(label, day, path, parts)
 
-        for part in parts:
-            solve = getattr(module, f"part_{part}", None)
-            row.append(str(solve(puzzle_input)) if solve else "-")
-
-        rows.append(row)
+        if row is not None:
+            rows.append(row)
 
     print_table(rows)
+
+
+def solve_run(label, day, path, parts):
+    """Solve one run and return its table row, or None if there is nothing to run."""
+    module = importlib.import_module(f"day_{day}")
+    expected = read_answers(path)
+
+    # Examples only run for the parts whose answer is known
+    if path.is_relative_to("examples"):
+        parts_to_run = [part for part in parts if part in expected]
+    else:
+        parts_to_run = parts
+
+    if not parts_to_run:
+        return None
+
+    puzzle_input = path.read_text(encoding="ascii").rstrip("\n")
+    row = [label]
+    start = time.perf_counter()
+
+    for part in parts:
+        solve = getattr(module, f"part_{part}", None)
+
+        if part not in parts_to_run or solve is None:
+            row.append("-")
+        else:
+            row.append(mark(solve(puzzle_input), expected.get(part)))
+
+    row.append(f"{(time.perf_counter() - start) * 1000:.1f} ms")
+
+    return row
 
 
 def find_runs(day, examples_only):
@@ -53,7 +79,7 @@ def find_runs(day, examples_only):
         )
 
         for each_day in days:
-            path = Path(f"inputs/day-{each_day}.txt")
+            path = Path(f"inputs/day-{each_day}.in")
 
             if path.exists():
                 runs.append((f"Day {each_day}", each_day, path))
@@ -61,14 +87,37 @@ def find_runs(day, examples_only):
         return runs
 
     for path in sorted(
-        Path(f"examples/day-{day}").glob("*.txt"), key=lambda path: int(path.stem)
+        Path(f"examples/day-{day}").glob("*.in"), key=lambda path: int(path.stem)
     ):
         runs.append((f"Example {path.stem}", day, path))
 
     if not examples_only:
-        runs.append(("Input", day, Path(f"inputs/day-{day}.txt")))
+        runs.append(("Input", day, Path(f"inputs/day-{day}.in")))
 
     return runs
+
+
+def read_answers(path):
+    """Read the expected answers from the .ans file next to path, if any."""
+    answers_path = path.with_suffix(".ans")
+
+    if not answers_path.exists():
+        return {}
+
+    lines = answers_path.read_text(encoding="ascii").splitlines()
+
+    return {part: line for part, line in enumerate(lines, start=1) if line != "-"}
+
+
+def mark(answer, expected):
+    """Format an answer, marking it right or wrong when the expected one is known."""
+    if expected is None:
+        return str(answer)
+
+    if str(answer) == expected:
+        return f"{answer} ✓"
+
+    return f"{answer} ✗ ({expected})"
 
 
 def print_table(rows):
