@@ -6,6 +6,7 @@ __license__ = "MIT"
 
 
 import importlib
+import inspect
 import os
 import time
 from argparse import ArgumentParser
@@ -50,9 +51,10 @@ def solve_run(label, day, path, parts):
     """
     module = importlib.import_module(f"day_{day}")
     expected = read_answers(path)
+    is_example = path.is_relative_to("examples")
 
     # Examples only run for the parts whose answer is known
-    if path.is_relative_to("examples"):
+    if is_example:
         parts_to_run = [part for part in parts if part in expected]
     else:
         parts_to_run = parts
@@ -72,7 +74,7 @@ def solve_run(label, day, path, parts):
             continue
 
         try:
-            answer = solve(puzzle_input)
+            answer = call(solve, puzzle_input, is_example)
         except Exception as error:
             error.add_note(f"While solving {path}, part {part}")
             raise
@@ -82,6 +84,17 @@ def solve_run(label, day, path, parts):
     row.append(f"{(time.perf_counter() - start) * 1000:.1f} ms")
 
     return row
+
+
+def call(solve, puzzle_input, is_example):
+    """Call a solution, telling it whether the input is an example.
+
+    The flag is only passed to solutions with an `example` parameter.
+    """
+    if "example" in inspect.signature(solve).parameters:
+        return solve(puzzle_input, example=is_example)
+
+    return solve(puzzle_input)
 
 
 def find_runs(day, examples_only):
