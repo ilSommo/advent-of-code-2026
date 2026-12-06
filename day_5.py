@@ -1,4 +1,4 @@
-"""Day 5: Rhytmic Factory"""
+"""Day 5: Rhytmic Factory."""
 
 __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
@@ -45,13 +45,15 @@ def press(button, state):
 
 
 def compute_reachable(buttons, max_presses=math.inf):
-    """Compute the reachable states after at most max_presses presses."""
+    """Compute the reachable states after max_presses presses."""
     reachable = {0}
     current = {0}
     presses = 0
 
     while current and presses < max_presses:
-        current = {press(button, state) for button in buttons for state in current}
+        current = {
+            press(button, state) for button in buttons for state in current
+        }
         current -= reachable  # Ignore already visited states
         reachable |= current
         presses += 1

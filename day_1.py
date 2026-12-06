@@ -1,4 +1,4 @@
-"""Day 1: Dusty Shed"""
+"""Day 1: Dusty Shed."""
 
 __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
@@ -19,8 +19,9 @@ def part_2(puzzle_input):
 
 
 def rank_ids(puzzle_input):
-    """Return IDs ordered from most to least common"""
+    """Return IDs ordered from most to least common."""
     counter = Counter(map(int, puzzle_input.splitlines()))
 
-    # The puzzle guarantees no tied counts, so most_common's order is well defined
+    # The puzzle guarantees no tied counts, so most_common's order is
+    # well defined
     return tuple(id_ for id_, _ in counter.most_common())
