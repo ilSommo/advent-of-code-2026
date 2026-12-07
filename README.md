@@ -13,8 +13,8 @@ python main.py DAY -e        # a specific day, examples only
 python main.py DAY -p {1,2}  # a specific day, only one part
 ```
 
-Results are printed as a table, one row per example or input, with the time each row took
-When the expected answer is known, ✓ marks a right answer and ✗ a wrong one, followed by the expected answer
+Results are printed as a table, one row per example or input, with the time each row took.
+When the expected answer is known, ✓ marks a right answer and ✗ a wrong one, followed by the expected answer.
 Examples only run for the parts whose answer is known.
 
 ## Layout

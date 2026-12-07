@@ -4,7 +4,6 @@ __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
 __license__ = "MIT"
 
-
 import collections
 import itertools
 

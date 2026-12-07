@@ -1,4 +1,4 @@
-"""Day 5: Rhytmic Factory."""
+"""Day 5: Rhythmic Factory."""
 
 __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"

@@ -4,7 +4,6 @@ __author__ = "Martino M. L. Pulici <martino.pulici@proton.me>"
 __date__ = "2026"
 __license__ = "MIT"
 
-
 import importlib
 import inspect
 import os
@@ -31,6 +30,9 @@ def main():
 
     if args.day is None and args.examples:
         parser.error("--examples requires a day")
+
+    if args.day is not None and not Path(f"day_{args.day}.py").exists():
+        parser.error(f"Day {args.day} has no solution file")
 
     parts = (args.part,) if args.part else (1, 2)
     rows = [[""] + [f"Part {part}" for part in parts] + ["Time"]]
