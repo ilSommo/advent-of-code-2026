@@ -5,3 +5,25 @@ description = "Advent of Code 2026"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = []
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "D",
+    "E",
+    "F",
+    "I",
+    "PL",
+    "SIM",
+    "UP",
+    "W",
+]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
